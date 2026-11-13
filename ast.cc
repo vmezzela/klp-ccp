@@ -1082,7 +1082,7 @@ void offset_member_designator::extend(expr* &&index_expr)
   try {
     _components.emplace_back(*_index_expr);
   } catch (...) {
-    delete &_index_expr;
+    delete _index_expr;
     throw;
   }
   _index_expr->_set_parent(*this);
